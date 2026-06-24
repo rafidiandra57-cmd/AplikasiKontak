@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak Premium</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Animated gradient background */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+        }
+
+        h2 {
+            text-align: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 10px;
+        }
+
+        /* FORM STYLES */
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 3px rgba(35, 166, 213, 0.4);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #777;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            grid-column: span 2;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(110, 142, 251, 0.4);
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.5);
+            color: #333;
+            display: none;
+            text-align: center;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* LIST STYLES */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+            color: #222;
+        }
+
+        .contact-card p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            flex: 1;
+            padding: 8px;
+            font-size: 0.85rem;
+            border-radius: 8px;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: #fff;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
+            color: #fff;
+        }
+
+        .btn-edit:hover,
+        .btn-delete:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* TOAST NOTIFICATION */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            font-weight: 500;
+            border-left: 5px solid #23a6d5;
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-color: #23d5ab;
+        }
+
+        .toast.error {
+            border-color: #e73c7e;
+        }
+
+        .toast.info {
+            border-color: #23a6d5;
+        }
+
+        .loader {
+            display: none;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: 1;
+            }
+
+            .btn-submit {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="toast-container"></div>
+
+    <div class="glass-panel container">
+        <h2>Kontak Premium</h2>
+
+        <form id="contactForm">
+            <input type="hidden" id="contactId">
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Nama Lengkap" required>
+            </div>
+            <div class="form-group">
+                <input type="tel" id="phone" placeholder="Nomor Telepon" required>
+            </div>
+            <div class="form-group full-width">
+                <input type="email" id="email" placeholder="Alamat Email (Opsional)">
+            </div>
+            <div class="form-group full-width">
+                <textarea id="address" placeholder="Alamat Rumah/Kantor (Opsional)" rows="3"></textarea>
+            </div>
+            <button type="submit" id="submitBtn" class="btn-submit">
+                <span class="btn-text">Tambah Kontak</span>
+                <div class="loader" id="submitLoader"></div>
+            </button>
+            <button type="button" id="cancelBtn" class="btn-cancel" onclick="resetForm()">Batal Edit</button>
+        </form>
+
+        <div class="contacts-grid" id="contactList">
+            <!-- Data will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/api/contacts';
+        const contactForm = document.getElementById('contactForm');
+        const contactList = document.getElementById('contactList');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = submitBtn.querySelector('.btn-text');
+        const submitLoader = document.getElementById('submitLoader');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const toastContainer = document.getElementById('toast-container');
+
+        // Toast Notification System
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            // Icon based on type
+            let icon = 'ℹ️';
+            if (type === 'success') icon = '✅';
+            if (type === 'error') icon = '❌';
+
+            toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+            toastContainer.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Set Loading State
+        function setLoading(isLoading) {
+            if (isLoading) {
+                submitText.style.display = 'none';
+                submitLoader.style.display = 'block';
+                submitBtn.disabled = true;
+            } else {
+                submitText.style.display = 'block';
+                submitLoader.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        }
+
+        // READ: Fetch and Render Contacts
+        async function fetchContacts() {
+            try {
+                const res = await fetch(API_URL);
+                if (!res.ok) throw new Error('Gagal mengambil data');
+                const contacts = await res.json();
+
+                contactList.innerHTML = '';
+
+                if (contacts.length === 0) {
+                    contactList.innerHTML = `<p style="text-align:center; grid-column: 1/-1; color: white;">Belum ada kontak. Silakan tambahkan.</p>`;
+                    return;
+                }
+
+                contacts.forEach(c => {
+                    const card = document.createElement('div');
+                    card.className = 'contact-card';
+
+                    const emailText = c.email && c.email !== 'null' ? c.email : '-';
+                    const addressText = c.address && c.address !== 'null' ? c.address : '-';
+
+                    card.innerHTML = `
+                        <h3>${c.name}</h3>
+                        <p>📞 ${c.phone}</p>
+                        <p>✉️ ${emailText}</p>
+                        <p>🏠 ${addressText}</p>
+                        <div class="card-actions">
+                            <button class="btn-edit" onclick="editContact(${c.id}, \`${c.name}\`, \`${c.phone}\`, \`${c.email}\`, \`${c.address}\`)">Edit</button>
+                            <button class="btn-delete" onclick="deleteContact(${c.id})">Hapus</button>
+                        </div>
+                    `;
+                    contactList.appendChild(card);
+                });
+            } catch (error) {
+                showToast('Koneksi ke server bermasalah', 'error');
+            }
+        }
+
+        // Reset Form
+        function resetForm() {
+            contactForm.reset();
+            document.getElementById('contactId').value = '';
+            submitText.textContent = 'Tambah Kontak';
+            cancelBtn.style.display = 'none';
+            // reset layout
+            submitBtn.style.gridColumn = 'span 2';
+        }
+
+        // CREATE / UPDATE
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('contactId').value;
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+
+            const contactData = { name, phone, email, address };
+            setLoading(true);
+
+            try {
+                if (id) {
+                    // UPDATE
+                    const res = await fetch(`${API_URL}/${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(contactData)
+                    });
+                    if (!res.ok) throw new Error('Gagal update');
+                    showToast('Kontak berhasil diperbarui', 'success');
+                } else {
+                    // CREATE
+                    const res = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(contactData)
+                    });
+                    if (!res.ok) throw new Error('Gagal menambah');
+                    showToast('Kontak baru berhasil ditambahkan', 'success');
+                }
+
+                resetForm();
+                await fetchContacts();
+            } catch (error) {
+                showToast(error.message, 'error');
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Setup Edit Mode
+        window.editContact = function (id, name, phone, email, address) {
+            document.getElementById('contactId').value = id;
+            document.getElementById('name').value = name;
+            document.getElementById('phone').value = phone;
+            document.getElementById('email').value = (email === 'null' || !email) ? '' : email;
+            document.getElementById('address').value = (address === 'null' || !address) ? '' : address;
+
+            submitText.textContent = 'Simpan Perubahan';
+            cancelBtn.style.display = 'block';
+
+            // Adjust layout for two buttons
+            if (window.innerWidth > 600) {
+                submitBtn.style.gridColumn = '1';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('Mode Edit Aktif', 'info');
+        };
+
+        // DELETE
+        window.deleteContact = async function (id) {
+            // Using custom confirm via Toast/Modal is better, but for simplicity we keep native confirm
+            // We can replace it with a more elegant solution if needed, but standard confirm is okay for now.
+            if (confirm('Yakin ingin menghapus kontak ini?')) {
+                try {
+                    const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+                    if (!res.ok) throw new Error('Gagal menghapus');
+                    showToast('Kontak telah dihapus', 'success');
+                    fetchContacts();
+                } catch (error) {
+                    showToast('Gagal menghapus kontak', 'error');
+                }
+            }
+        };
+
+        // Initialize
+        fetchContacts();
+    </script>
+</body>
+
+</html>
