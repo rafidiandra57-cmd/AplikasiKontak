@@ -95,3 +95,6 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`Server berjalan di http://localhost:${PORT}`);
 });
+
+// Export app untuk Vercel Serverless Function
+module.exports = app;
